@@ -1,12 +1,20 @@
+using System;
 namespace LacznoscFM.Core.Models
 {
-    /// <summary>
-    /// Model pojedynczego meczu.
-    /// Na tym etapie przechowuje wyłącznie podstawowe informacje.
-    /// </summary>
+    public enum CompetitionType
+    {
+        League,
+        Cup,
+        Friendly
+    }
+
     public class Match
     {
         public int Id { get; set; }
+        public int Round { get; set; }
+        public DateTime Date { get; set; }
+        public CompetitionType Competition { get; set; } = CompetitionType.League;
+
         public int HomeClubId { get; set; }
         public int AwayClubId { get; set; }
 
@@ -18,7 +26,6 @@ namespace LacznoscFM.Core.Models
 
         /// <summary>Czy mecz został już rozegrany.</summary>
         public bool IsPlayed { get; set; }
-
-        // TODO: Dodać datę, rozgrywki, status i dane zdarzeń meczowych.
     }
+
 }
