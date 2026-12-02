@@ -6,7 +6,7 @@ namespace LacznoscFM.Core.Squad
 {
     /// <summary>
     /// Pełna kadra klubu: lista wszystkich zawodników danego klubu.
-    /// Tworzona z listy zawodników wczytanej z klubu, np. new ClubSquad(club.Players).
+    /// Tworzy liste wszystkich zawodnikow klubu na podstawie listy wyciaganej z bazy danych.
     /// Odpowiada za wyszukiwanie zawodników po Id i za sortowanie list.
     /// </summary>
     public class ClubSquad
