@@ -5,6 +5,7 @@ using LacznoscFM.Core.Models;
 namespace LacznoscFM.Core.Squad
 {
     /// <summary>
+    // To jest roboczy plik poniewaz formacja jest wymagana do dzialania na wyjsciowej jedynastce - potem trzeba zamienic na wyciaganie formacji z pliku w folderze taktyka
     /// Jedna pozycja na boisku w formacji: numer slotu i pozycja, którą ma tam zajmować zawodnik.
     /// </summary>
     public class FormationSlot
