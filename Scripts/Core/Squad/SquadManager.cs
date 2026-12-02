@@ -6,9 +6,9 @@ using LacznoscFM.Core.Models;
 namespace LacznoscFM.Core.Squad
 {
     /// <summary>
-    /// Zarządzanie składem: operacje na kadrze klubu (ClubSquad), wyjściowej jedenastce (StartingXI)
-    /// i ławce (Bench). Każdy zawodnik jest w jednym miejscu: jedenastka, ławka albo rezerwa
-    /// (rezerwa to wszyscy pozostali). Kontuzjowani i zawieszeni nie wejdą do jedenastki ani na ławkę.
+    /// Zarządzanie składem: operacje na kadrze klubu (ClubSquad), wyjściowej jedenastce (StartingXI) i lawce rezerwowych (Bench)
+    /// Kazdy zaowdnik moze byc tylko 1 jednej z list. Zawodnicy nei wybrani do zadnej z 3 ale bedacy w skladzie to rezerwa
+    /// Oblusga kontuzji i zawieszen
     /// Po każdej zmianie wywoływane jest zdarzenie SquadChanged, pod które podpina się UI.
     /// </summary>
     public class SquadManager
@@ -58,7 +58,7 @@ namespace LacznoscFM.Core.Squad
 
         /// <summary>
         /// Wstawia zawodnika na wybrany slot jedenastki. Zawodnik z innego slotu zamienia się miejscami,
-        /// zawodnik z ławki oddaje tam swoje miejsce wypartemu, zawodnik z rezerwy wypiera obecnego do rezerwy.
+        /// zawodnik z ławki oddaje tam swoje miejsce nowo wstawionemu zawodnikowi, zawodnik z rezerwy wypiera obecnego do rezerwy.
         /// Jeśli zawodnik gra poza swoją pozycją, wynik ma IsOutOfPosition i Warning.
         /// </summary>
         public SquadActionResult AssignToSlot(int playerId, int slotIndex)
