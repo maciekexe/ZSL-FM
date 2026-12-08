@@ -151,14 +151,14 @@ namespace ZSLFM.UI
             const int size = 128;
             Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
             {
-                wrapMode = TextureWrapMode.Clamp,
+                wrapMode = TextureWrapMode.Clamp, // Clamp zapobiega zawijaniu pikseli na krawędziach ekranu
                 filterMode = FilterMode.Bilinear
             };
 
             Color[] pixels = new Color[size * size];
             for (int y = 0; y < size; y++)
             {
-                // W Unity oś Y tekstury zaczyna się na dole (0 = dół, size-1 = góra)
+                // W Unity oś Y tekstury zaczyna się na dole (0 = dół), a w UI Toolkit na górze — odwracamy ny
                 float ny = 1f - (y / (float)(size - 1));
                 for (int x = 0; x < size; x++)
                 {

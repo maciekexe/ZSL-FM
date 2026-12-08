@@ -85,6 +85,7 @@ namespace ZSLFM.UI
 
             UpdateOverallBadge(player.OverallSkill);
 
+            // Pętla po tablicy powiązań aktualizuje wszystkie 6 pasków atrybutów jednym kodem
             foreach (StatBarBinding binding in _statBindings)
             {
                 SetStatBar(binding.Bar, binding.ValueLabel, binding.ValueSelector(player));

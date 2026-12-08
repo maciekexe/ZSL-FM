@@ -5,6 +5,9 @@ namespace ZSLFM.UI
     /// <summary>
     /// Model DTO prezentujący pełny profil zawodnika na potrzeby warstwy UI.
     /// W docelowej integracji (H-9 / M-8) będzie mapowany bezpośrednio z modeli Core i bazy SQLite.
+    /// Powiązane pliki: UiSampleSquadDataProvider.cs, ClubStarterSquadBuilder.cs, PlayerListQueryHelper.cs,
+    /// TransferBidPreviewEvaluator.cs, SquadListView.cs, TransferMarketView.cs,
+    /// PlayerDetailsDrawerView.cs, SquadViewController.cs.
     /// </summary>
     [Serializable]
     public class PlayerProfileDto

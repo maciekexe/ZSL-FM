@@ -3,6 +3,17 @@ using System.Collections.Generic;
 
 namespace ZSLFM.UI
 {
+    /*
+     * ============================================================================
+     * MODELE KREATORA KLUBU I MENU GŁÓWNEGO (czyste C#, bez zależności od Unity)
+     * Powiązane pliki korzystające z tych modeli:
+     * - Presentation: ClubCreatorCatalog.cs, ClubPaletteBuilder.cs,
+     *                 ClubStarterSquadBuilder.cs, ClubSessionState.cs
+     * - Components:   ClubThemeMapper.cs, ClubCrestRenderer.cs, ClubJerseyRenderer.cs
+     * - Kontrolery:   MainMenuController.cs, SquadViewController.cs
+     * ============================================================================
+     */
+
     /// <summary>
     /// Niezależny od silnika Unity zapis koloru RGB (0-255) na potrzeby warstwy prezentacji i testów.
     /// </summary>

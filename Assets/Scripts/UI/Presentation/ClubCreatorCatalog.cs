@@ -358,6 +358,7 @@ namespace ZSLFM.UI
                     : cleaned;
             }
 
+            // Jeśli gracz nie wpisał własnego skrótu, bierzemy pierwsze litery kolejnych słów nazwy (np. "Akademia Futbolu Gdańsk" -> "AFG")
             string[] words = (fallbackClubName ?? string.Empty).Split(new[] { ' ', '-' }, StringSplitOptions.RemoveEmptyEntries);
             var sb = new StringBuilder();
             foreach (string word in words)

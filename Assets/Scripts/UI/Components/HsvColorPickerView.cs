@@ -37,6 +37,7 @@ namespace ZSLFM.UI
             _hueBar = root.Q<VisualElement>("HuePickerBar");
             _hueCursor = root.Q<VisualElement>("HueCursor");
 
+            // Kursory nie mogą przechwytywać kliknięć, inaczej blokowałyby przesuwanie po palecie
             if (_svCursor != null) _svCursor.pickingMode = PickingMode.Ignore;
             if (_hueCursor != null) _hueCursor.pickingMode = PickingMode.Ignore;
 
@@ -82,6 +83,7 @@ namespace ZSLFM.UI
         {
             if (_svBox == null) return;
 
+            // CapturePointer utrzymuje przeciąganie myszą nawet po wyjechaniu kursorem poza ramkę
             _svBox.RegisterCallback<PointerDownEvent>(evt =>
             {
                 _isDraggingSv = true;

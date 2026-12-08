@@ -51,6 +51,7 @@ namespace ZSLFM.UI
 
             _playersContainer.Clear();
 
+            // Filtrowanie i sortowanie wykonuje czysta klasa PlayerListQueryHelper (testowana poza Unity)
             List<PlayerProfileDto> filtered = PlayerListQueryHelper.FilterSquad(players, _lastSearchQuery);
             PlayerListQueryHelper.SortInPlace(filtered, _sortField, _sortAscending);
 

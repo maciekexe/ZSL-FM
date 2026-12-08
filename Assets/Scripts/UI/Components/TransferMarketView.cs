@@ -175,6 +175,7 @@ namespace ZSLFM.UI
 
             row.RegisterCallback<ClickEvent>(evt =>
             {
+                // Kliknięcie przycisku oferty nie powinno jednocześnie otwierać panelu szczegółów
                 if (evt.target == bidButton) return;
                 PlayerSelected?.Invoke(player, row);
             });

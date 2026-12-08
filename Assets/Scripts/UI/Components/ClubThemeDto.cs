@@ -6,6 +6,8 @@ namespace ZSLFM.UI
     /// <summary>
     /// Model konfiguracji wizualnej dla wybranego klubu.
     /// Pozwala automatycznie zmieniać herb, gradient całego ekranu oraz akcenty UI dla każdego klubu.
+    /// Powiązane pliki: ClubThemeApplier.cs, ClubThemeMapper.cs, PlayerDetailsDrawerView.cs,
+    /// MainMenuController.cs, SquadViewController.cs.
     /// </summary>
     [Serializable]
     public class ClubThemeDto

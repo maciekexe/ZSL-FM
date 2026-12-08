@@ -230,6 +230,7 @@ namespace ZSLFM.UI
                 ["STR"] = 0
             };
 
+            // Krok 1: Zliczamy ilu zawodników na każdej pozycji już znajduje się w składzie (np. Założycieli)
             foreach (PlayerProfileDto p in squad)
             {
                 if (counts.ContainsKey(p.Position))
@@ -238,6 +239,7 @@ namespace ZSLFM.UI
                 }
             }
 
+            // Krok 2: Dla każdej pozycji (GK/DEF/MID/STR) dobieramy losowych graczy aż do osiągnięcia minimum z tabeli
             foreach ((string pos, int quota) in quotas)
             {
                 while (counts[pos] < quota)
@@ -247,6 +249,7 @@ namespace ZSLFM.UI
                 }
             }
 
+            // Krok 3: Gdyby mimo limitów brakowało do pełnej liczby graczy, uzupełniamy skład pomocnikami
             while (squad.Count < targetSize)
             {
                 squad.Add(GenerateRandomPlayer(targetClub, "MID", minOvr, maxOvrExclusive, minAge, maxAgeExclusive, rng));

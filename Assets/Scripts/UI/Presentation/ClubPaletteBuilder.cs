@@ -53,6 +53,7 @@ namespace ZSLFM.UI
 
         public static RgbColor HsvToRgb(float hueDegrees, float saturation, float value)
         {
+            // Przeliczamy koło barw HSV (0-360° odcień, 0-1 nasycenie, 0-1 jasność) na składowe RGB (0-255)
             float h = ((hueDegrees % 360f) + 360f) % 360f;
             float s = Clamp01(saturation);
             float v = Clamp01(value);
@@ -77,6 +78,7 @@ namespace ZSLFM.UI
 
         public static void RgbToHsv(RgbColor rgb, out float hueDegrees, out float saturation, out float value)
         {
+            // Odwrotne przeliczenie RGB -> HSV potrzebne do ustawienia pozycji kursorów przy kliknięciu kafelka
             float r = rgb.R / 255f;
             float g = rgb.G / 255f;
             float b = rgb.B / 255f;

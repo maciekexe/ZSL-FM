@@ -29,6 +29,7 @@ namespace ZSLFM.UI
             if (players == null) return result;
 
             string query = (searchQuery ?? string.Empty).Trim();
+            // Przechodzimy po całej kadrze i zostawiamy tylko graczy pasujących do imienia/nazwiska lub pozycji
             foreach (PlayerProfileDto player in players)
             {
                 if (player == null) continue;
@@ -55,6 +56,7 @@ namespace ZSLFM.UI
             string normalizedPosition = string.IsNullOrWhiteSpace(positionFilter) ? "ALL" : positionFilter.Trim();
             string query = (searchQuery ?? string.Empty).Trim();
 
+            // Na rynku łączymy 2 warunki naraz: filtr pozycji (ALL/GK/DEF/MID/STR) oraz szukanie po nazwie/klubie
             foreach (PlayerProfileDto player in players)
             {
                 if (player == null) continue;
@@ -83,6 +85,7 @@ namespace ZSLFM.UI
         {
             if (list == null || field == SortField.None) return;
 
+            // Sortujemy listę w miejscu: Compare zwraca <0, 0 lub >0; przy remisie nazwisk rozstrzyga imię
             list.Sort((a, b) =>
             {
                 int comparison = 0;

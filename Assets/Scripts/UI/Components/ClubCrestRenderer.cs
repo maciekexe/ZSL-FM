@@ -44,6 +44,7 @@ namespace ZSLFM.UI
 
             if (customUploadedTexture != null)
             {
+                // Własny plik PNG/JPG nadpisuje generator herbu oraz domyślne logo ZSŁ
                 ResetCustomCrestStyles(container);
                 container.style.backgroundImage = new StyleBackground(customUploadedTexture);
                 container.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
@@ -52,6 +53,7 @@ namespace ZSLFM.UI
 
             if (useDefaultZslLogo)
             {
+                // StyleKeyword.Null oddaje kontrolę klasie USS (.club-logo-image / .preview-crest z zsl_logo.png)
                 ResetCustomCrestStyles(container);
                 container.style.backgroundImage = defaultLogoTexture != null
                     ? new StyleBackground(defaultLogoTexture)
@@ -64,7 +66,7 @@ namespace ZSLFM.UI
             Color accent = ClubThemeMapper.ToUnityColor(effectivePalette.Accent);
             Color lightText = ClubThemeMapper.ToUnityColor(effectivePalette.AccentLightText);
 
-            // Ukrywamy ewentualny domyślny obrazek z klasy USS (np. zsl_logo.png w Dashboardzie)
+            // StyleKeyword.None celowo wyłącza domyślny obrazek z klasy USS; Overflow.Hidden przycina wzór do kształtu tarczy
             container.style.backgroundImage = new StyleBackground(StyleKeyword.None);
             container.style.overflow = Overflow.Hidden;
             container.style.justifyContent = Justify.Center;

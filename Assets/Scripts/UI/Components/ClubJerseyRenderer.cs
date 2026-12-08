@@ -96,6 +96,7 @@ namespace ZSLFM.UI
             switch (pattern)
             {
                 case JerseyPattern.VerticalStripes:
+                    // Rysujemy 3 pionowe pasy w kolorze akcentu (przesunięcie: 14%, 42%, 70% szerokości koszulki)
                     for (int i = 0; i < 3; i++)
                     {
                         VisualElement stripe = new VisualElement();

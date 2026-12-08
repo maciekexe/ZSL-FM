@@ -12,10 +12,23 @@ namespace ZSLFM.UI
     /// Pasywny kontroler Menu Głównego i 2-etapowego Kreatora Klubu (M-4 / M-5).
     /// Krok 1: Miejsce w lidze, personalizacja, paleta HSV, herb/PNG, koszulka 2D i Poziom Trudności.
     /// Krok 2: Darmowi Założyciele (z limitem OVR) oraz opcjonalne przejęcie kadry (Średni/Łatwy).
+    ///
+    /// SPIS TREŚCI (zwiń #region w Visual Studio: Ctrl+M, Ctrl+O):
+    /// 1. POLA I STAN FORMULARZA KREATORA
+    /// 2. CYKL ŻYCIA UNITY (OnEnable / OnDisable)
+    /// 3. INICJALIZACJA ELEMENTÓW UXML
+    /// 4. NAWIGACJA GŁÓWNA I KROKI KREATORA (Krok 1 <-> Krok 2)
+    /// 5. TRYB WYBORU GOTOWEGO KLUBU
+    /// 6. KROK 1: LIGA, PERSONALIZACJA, PALETA HSV, HERB, PNG I KOSZULKA 2D
+    /// 7. KROK 1: POZIOMY TRUDNOŚCI (4 KARTY)
+    /// 8. KROK 2: DARMOWI ZAŁOŻYCIELE I PRZEJĘCIE KADRY
+    /// 9. PODGLĄD NA ŻYWO I START KARIERY (MainMenu -> SampleScene)
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class MainMenuController : MonoBehaviour
     {
+        #region 1. POLA I STAN FORMULARZA KREATORA
+
         [SerializeField] private string dashboardSceneName = "SampleScene";
 
         private UIDocument _uiDocument;
@@ -121,6 +134,10 @@ namespace ZSLFM.UI
         private Texture2D _customUploadedLogoTexture;
         private string _customLogoFilePath = string.Empty;
 
+        #endregion
+
+        #region 2. CYKL ŻYCIA UNITY (OnEnable / OnDisable)
+
         private void OnEnable()
         {
             _uiDocument = GetComponent<UIDocument>();
@@ -179,6 +196,10 @@ namespace ZSLFM.UI
             _themeApplier?.Dispose();
             _themeApplier = null;
         }
+
+        #endregion
+
+        #region 3. INICJALIZACJA ELEMENTÓW UXML
 
         private void InitializeElements(VisualElement root)
         {
@@ -277,6 +298,10 @@ namespace ZSLFM.UI
             if (button != null) map[key] = button;
         }
 
+        #endregion
+
+        #region 4. NAWIGACJA GŁÓWNA I KROKI KREATORA
+
         private void SetupMainNavigation()
         {
             if (_btnNavNewCareer != null) _btnNavNewCareer.clicked += () => ShowMainPanel(showNewCareer: true);
@@ -369,6 +394,7 @@ namespace ZSLFM.UI
 
         private void TryAdvanceToStep2()
         {
+            // Nazwę sprawdzamy przed przejściem do Kroku 2, żeby podgląd i walidacja były od razu spójne
             string rawName = _inputClubName != null ? _inputClubName.value : string.Empty;
             string normalized = ClubCreatorCatalog.NormalizeClubName(rawName);
             if (normalized.Length < 2)
@@ -404,12 +430,17 @@ namespace ZSLFM.UI
             RefreshStep2DifficultyUi();
         }
 
+        #endregion
+
+        #region 5. TRYB WYBORU GOTOWEGO KLUBU
+
         private void BuildExistingClubsList()
         {
             if (_existingClubsList == null) return;
             _existingClubsList.Clear();
             _existingClubCards.Clear();
 
+            // Budujemy po jednej karcie dla każdego gotowego klubu z katalogu i podpinamy kliknięcie wyboru
             foreach (ExistingClubPreset preset in ClubCreatorCatalog.ExistingClubs)
             {
                 VisualElement card = new VisualElement();
@@ -457,6 +488,10 @@ namespace ZSLFM.UI
                 _existingClubsList.Add(card);
             }
         }
+
+        #endregion
+
+        #region 6. KROK 1: LIGA, PERSONALIZACJA, PALETA HSV, HERB, PNG I KOSZULKA 2D
 
         private void BuildLeagueAndRivalChips()
         {
@@ -609,6 +644,7 @@ namespace ZSLFM.UI
 
         private void OnPickerColorChanged(RgbColor newColor)
         {
+            // Zapisujemy wybrany kolor do aktywnego slotu (Główny lub Akcent) i przeliczamy całą paletę
             if (_isEditingAccentColor) _accentColor = newColor;
             else _primaryColor = newColor;
 
@@ -648,6 +684,8 @@ namespace ZSLFM.UI
 
         private static void BindChipDictionary<TKey>(Dictionary<TKey, Button> map, System.Action<TKey> onSelect)
         {
+            // Wspólna pętla dla przycisków kształtu herbu, wzoru herbu, koszulki i pozycji:
+            // po kliknięciu zdejmuje aktywną klasę ze wszystkich guzików w grupie i ustawia ją tylko na klikniętym
             foreach (KeyValuePair<TKey, Button> pair in map)
             {
                 TKey capturedKey = pair.Key;
@@ -682,6 +720,7 @@ namespace ZSLFM.UI
             string path = _inputCustomLogoPath != null ? _inputCustomLogoPath.value : string.Empty;
 
 #if UNITY_EDITOR
+            // EditorUtility działa wyłącznie w Edytorze Unity; w gotowym buildzie (.exe) gracz podaje ścieżkę ręcznie
             if (string.IsNullOrWhiteSpace(path))
             {
                 path = EditorUtility.OpenFilePanel("Wybierz własny herb klubu (PNG / JPG)", "", "png,jpg,jpeg");
@@ -711,6 +750,10 @@ namespace ZSLFM.UI
                 _customUploadedLogoTexture = null;
             }
         }
+
+        #endregion
+
+        #region 7. KROK 1: POZIOMY TRUDNOŚCI
 
         private void BuildDifficultyTiers()
         {
@@ -768,6 +811,10 @@ namespace ZSLFM.UI
             }
         }
 
+        #endregion
+
+        #region 8. KROK 2: DARMOWI ZAŁOŻYCIELE I PRZEJĘCIE KADRY
+
         private void SetupFoundersStep()
         {
             BindChipDictionary(_positionButtons, pos => _selectedFounderPos = pos);
@@ -797,6 +844,7 @@ namespace ZSLFM.UI
                 _lblStep2SquadInfo.text = $"{tier.Description} Możesz dodać za darmo do {ClubStarterSquadBuilder.MaxFoundersCount} Założycieli (maks. OVR {tier.MaxFounderOvr}).";
             }
 
+            // Opcję przejęcia kadry pokazujemy tylko przy trudności Średniej/Łatwej i wybranym klubie do zastąpienia
             bool canKeepReplaced = tier.AllowsReplacedClubSquad && _selectedReplacedClub != null;
             ToggleHidden(_keepReplacedBox, !canKeepReplaced);
             if (!canKeepReplaced && _toggleKeepReplacedSquad != null)
@@ -865,6 +913,7 @@ namespace ZSLFM.UI
             if (_customPlayersList == null) return;
             _customPlayersList.Clear();
 
+            // Przebudowujemy listę kart Założycieli od nowa i pamiętamy lokalną zmienną index dla przycisku Usuń
             for (int i = 0; i < _founders.Count; i++)
             {
                 int index = i;
@@ -899,6 +948,10 @@ namespace ZSLFM.UI
                 _lblFoundersCount.text = $"Dodano: {_founders.Count} / {ClubStarterSquadBuilder.MaxFoundersCount}";
             }
         }
+
+        #endregion
+
+        #region 9. PODGLĄD NA ŻYWO I START KARIERY
 
         private void RefreshPreview()
         {
@@ -1034,6 +1087,7 @@ namespace ZSLFM.UI
                 }
             }
 
+            // Zapisujemy wybór do sesji UI i przechodzimy do sceny Dashboardu (musi być w Build Profiles)
             ClubSessionState.SetActiveSelection(selection);
             Debug.Log($"[MainMenu] Rozpoczęto karierę klubem: {selection.ClubName} (Trudność: {selection.DifficultyType}, Budżet: {selection.RemainingBudget:N0} PLN, Kadra: {selection.StartingSquad?.Count ?? 0} graczy).");
             LoadDashboardScene();
@@ -1070,5 +1124,7 @@ namespace ZSLFM.UI
             _creatorErrorLabel.text = string.Empty;
             _creatorErrorLabel.AddToClassList("hidden");
         }
+
+        #endregion
     }
 }

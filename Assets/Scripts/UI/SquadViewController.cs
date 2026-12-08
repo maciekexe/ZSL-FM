@@ -9,10 +9,19 @@ namespace ZSLFM.UI
     /// Zgodnie z wytycznymi architektonicznymi projektu (AGENTS.md):
     /// - Spina niezależne komponenty UI (ClubThemeApplier, PlayerDetailsDrawerView, SquadListView, TransferMarketView).
     /// - Nie implementuje logiki biznesowej ani silnika meczowego — reaguje wyłącznie na zdarzenia widoków.
+    ///
+    /// SPIS TREŚCI (zwiń #region w Visual Studio: Ctrl+M, Ctrl+O):
+    /// 1. POLA I STAN WIDOKU
+    /// 2. CYKL ŻYCIA UNITY (OnEnable / OnDisable)
+    /// 3. SESJA KLUBU I MOTYW WIZUALNY
+    /// 4. INICJALIZACJA KOMPONENTÓW I NAWIGACJA ZAKŁADEK
+    /// 5. WYSZUKIWARKA, RENDEROWANIE I OBSŁUGA ZDARZEŃ
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class SquadViewController : MonoBehaviour
     {
+        #region 1. POLA I STAN WIDOKU
+
         private UIDocument _uiDocument;
         private VisualElement _clubLogoElement;
         private Label _clubBudgetLabel;
@@ -36,8 +45,13 @@ namespace ZSLFM.UI
         private string _searchQuery = string.Empty;
         private bool _isShowingSquadTab = true;
 
+        #endregion
+
+        #region 2. CYKL ŻYCIA UNITY (OnEnable / OnDisable)
+
         private void OnEnable()
         {
+            // UI Toolkit tworzy drzewo elementów z UXML podpiętego do UIDocument na scenie
             _uiDocument = GetComponent<UIDocument>();
             if (_uiDocument == null || _uiDocument.rootVisualElement == null)
             {
@@ -59,6 +73,7 @@ namespace ZSLFM.UI
 
         private void OnDisable()
         {
+            // Zwalniamy dynamicznie utworzone Texture2D, żeby uniknąć wycieków pamięci przy zmianie sceny
             if (_customSessionLogoTexture != null)
             {
                 Destroy(_customSessionLogoTexture);
@@ -68,6 +83,10 @@ namespace ZSLFM.UI
             _themeApplier?.Dispose();
             _themeApplier = null;
         }
+
+        #endregion
+
+        #region 3. SESJA KLUBU I MOTYW WIZUALNY
 
         /// <summary>
         /// Nakłada kolory, gradient całego tła oraz logo wybranego klubu na interfejs.
@@ -81,18 +100,10 @@ namespace ZSLFM.UI
             _transferMarketView?.RefreshFilterTheme();
         }
 
-        public void RenderSquadList()
-        {
-            _squadListView?.Render(_squadPlayers, _searchQuery);
-        }
-
-        private void RenderMarketList()
-        {
-            _transferMarketView?.Render(_marketPlayers, _searchQuery);
-        }
-
         private void ApplyInitialClubSession()
         {
+            // Jeśli gra wystartowała z MainMenu, odbieramy wybrany/stworzony klub z ClubSessionState;
+            // przy bezpośrednim odpaleniu SampleScene w Edytorze używamy domyślnego ZSŁ Gdańsk.
             ClubSetupSelection selection = ClubSessionState.ActiveSelection;
             if (selection == null)
             {
@@ -102,6 +113,7 @@ namespace ZSLFM.UI
                 return;
             }
 
+            // Uwaga: sprawdzamy != null (bez Count > 0), aby pusta kadra (0 graczy) nie wracała do ZSŁ Gdańsk
             _squadPlayers = selection.StartingSquad != null
                 ? new List<PlayerProfileDto>(selection.StartingSquad)
                 : UiSampleSquadDataProvider.CreateSampleSquadPlayers();
@@ -137,6 +149,10 @@ namespace ZSLFM.UI
             ClubCrestRenderer.Render(_clubLogoElement, selection, customUploadedTexture: customTex);
         }
 
+        #endregion
+
+        #region 4. INICJALIZACJA KOMPONENTÓW I NAWIGACJA ZAKŁADEK
+
         private void InitializeComponents(VisualElement root)
         {
             _clubLogoElement = root.Q<VisualElement>("ClubLogo");
@@ -146,6 +162,7 @@ namespace ZSLFM.UI
             _sectionSubtitle = root.Q<Label>("SectionSubtitle");
             _playerSearchInput = root.Q<TextField>("PlayerSearchInput");
 
+            // Podpinamy pasywne podwidoki i subskrybujemy ich zdarzenia (UI nie liczy logiki biznesowej)
             _themeApplier = new ClubThemeApplier(root);
             _detailsDrawerView = new PlayerDetailsDrawerView(root);
             _squadListView = new SquadListView(root);
@@ -231,10 +248,25 @@ namespace ZSLFM.UI
             Debug.Log($"[Łączność FM UI] Przełączono widok na: {title}");
         }
 
+        #endregion
+
+        #region 5. WYSZUKIWARKA, RENDEROWANIE I OBSŁUGA ZDARZEŃ
+
+        public void RenderSquadList()
+        {
+            _squadListView?.Render(_squadPlayers, _searchQuery);
+        }
+
+        private void RenderMarketList()
+        {
+            _transferMarketView?.Render(_marketPlayers, _searchQuery);
+        }
+
         private void SetupSearch(VisualElement root)
         {
             if (_playerSearchInput == null) return;
 
+            // Każda zmiana tekstu w wyszukiwarce na żywo filtruje aktualnie otwartą tabelę
             _playerSearchInput.RegisterValueChangedCallback(evt =>
             {
                 _searchQuery = (evt.newValue ?? string.Empty).Trim();
@@ -250,6 +282,7 @@ namespace ZSLFM.UI
 
         private void OnTransferBidRequested(PlayerProfileDto player)
         {
+            // Tymczasowy podgląd w konsoli — właściwą logikę ofert i budżetu dostarczy warstwa Core (Karol K-5)
             TransferBidPreviewResult preview = TransferBidPreviewEvaluator.Evaluate(
                 player,
                 _activeClubBudget);
@@ -263,5 +296,7 @@ namespace ZSLFM.UI
                 Debug.LogWarning($"[Rynek Transferowy] Brak funduszy! Oferta za {preview.PlayerFullName} ({preview.ClubName}) wynosi {preview.Price:N0} PLN i przekracza budżet klubu ({preview.ClubBudget:N0} PLN) o {preview.Difference:N0} PLN!");
             }
         }
+
+        #endregion
     }
 }
