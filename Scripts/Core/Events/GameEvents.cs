@@ -9,11 +9,9 @@ namespace LacznoscFM.Core.Events
     /// </summary>
     public static class GameEvents
     {
-        /// <summary>Informacja, że stan składu uległ zmianie.</summary>
         public static event EventHandler<SquadChangedEventArgs>? SquadChanged;
-
-        /// <summary>Informacja o zdarzeniu w trakcie meczu.</summary>
         public static event EventHandler<MatchEventArgs>? MatchEventOccurred;
+        public static event EventHandler<DayAdvancedEventArgs>? DayAdvanced;
 
         public static void RaiseSquadChanged(object? sender, SquadChangedEventArgs args)
         {
@@ -24,5 +22,11 @@ namespace LacznoscFM.Core.Events
         {
             MatchEventOccurred?.Invoke(sender, args);
         }
+
+        public static void RaiseDayAdvanced(object? sender, DayAdvancedEventArgs args)
+        {
+            DayAdvanced?.Invoke(sender, args);
+        }
     }
+
 }
